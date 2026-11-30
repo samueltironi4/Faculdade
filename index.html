@@ -1,0 +1,1559 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jornada Elétrica 2027–2037: Do Ensino Médio à Carreira Estabilizada</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            abyss: '#070B14',
+            panel: '#0F172A',
+            amberVolt: '#F59E0B',
+            cyanEnergy: '#06B6D4',
+            emeraldRise: '#10B981',
+          },
+          animation: {
+            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'float': 'float 6s ease-in-out infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-8px)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Chart.js via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+
+  <style>
+    /* Custom subtle circuit animations & scrollbar */
+    body {
+      background-color: #070B14;
+      color: #F1F5F9;
+      overflow-x: hidden;
+    }
+
+    .glass-card {
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .glass-card-hover {
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .glass-card-hover:hover {
+      transform: translateY(-3px);
+      border-color: rgba(245, 158, 11, 0.4);
+      box-shadow: 0 12px 30px -10px rgba(6, 182, 212, 0.18);
+    }
+
+    .circuit-line {
+      stroke-dasharray: 8 8;
+      animation: dashFlow 18s linear infinite;
+    }
+    @keyframes dashFlow {
+      to {
+        stroke-dashoffset: -160;
+      }
+    }
+
+    /* Custom Range Slider */
+    input[type="range"].electric-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #F59E0B 0%, #06B6D4 50%, #10B981 100%);
+      outline: none;
+    }
+    input[type="range"].electric-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #070B14;
+      border: 3px solid #F59E0B;
+      box-shadow: 0 0 14px rgba(245, 158, 11, 0.8);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"].electric-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+    input[type="range"].electric-slider::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #070B14;
+      border: 3px solid #F59E0B;
+      box-shadow: 0 0 14px rgba(245, 158, 11, 0.8);
+      cursor: pointer;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #070B14;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1E293B;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-amberVolt/30 selection:text-amber-200">
+
+  <!-- ==================== 1. NAVBAR FIXA ==================== -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-abyss/80 backdrop-blur-lg border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Logo -->
+        <a href="#topo" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amberVolt to-cyanEnergy p-[1.5px] shadow-lg shadow-amberVolt/20">
+            <div class="w-full h-full bg-abyss rounded-[10px] flex items-center justify-center">
+              <!-- Lightning / Circuit SVG -->
+              <svg class="w-5 h-5 text-amberVolt group-hover:scale-110 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+              </svg>
+            </div>
+          </div>
+          <div>
+            <span class="block font-extrabold text-base sm:text-lg tracking-tight text-white leading-none">
+              Jornada <span class="text-amberVolt">Elétrica</span>
+            </span>
+            <span class="block font-mono text-[11px] text-cyanEnergy tracking-wider">2027 — 2037</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-300">
+          <a href="#visao-geral" class="hover:text-white transition-colors">Visão Geral</a>
+          <a href="#trilhas" class="hover:text-white transition-colors">Especialidades</a>
+          <a href="#linha-do-tempo" class="hover:text-white transition-colors">Linha do Tempo</a>
+          <a href="#graficos" class="hover:text-white transition-colors">Gráficos</a>
+          <a href="#diversos" class="hover:text-white transition-colors">Checklist 2027</a>
+        </nav>
+
+        <!-- CTA + Mobile Menu Button -->
+        <div class="flex items-center gap-3">
+          <a href="#linha-do-tempo" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amberVolt hover:bg-amber-400 text-abyss font-bold text-sm transition-all shadow-lg shadow-amberVolt/25">
+            <span>Explorar Jornada</span>
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </a>
+          <button id="mobileMenuBtn" aria-label="Abrir menu" class="lg:hidden p-2.5 rounded-xl bg-slate-800/80 text-slate-200 hover:text-white border border-slate-700">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-panel/95 backdrop-blur-xl border-b border-slate-800 px-4 pt-2 pb-5 space-y-2">
+      <a href="#visao-geral" class="mobile-link block px-3 py-2.5 rounded-xl text-slate-200 hover:bg-slate-800/80 font-medium">Visão Geral</a>
+      <a href="#trilhas" class="mobile-link block px-3 py-2.5 rounded-xl text-slate-200 hover:bg-slate-800/80 font-medium">Especialidades em Alta</a>
+      <a href="#linha-do-tempo" class="mobile-link block px-3 py-2.5 rounded-xl text-slate-200 hover:bg-slate-800/80 font-medium">Linha do Tempo 2027–2037</a>
+      <a href="#graficos" class="mobile-link block px-3 py-2.5 rounded-xl text-slate-200 hover:bg-slate-800/80 font-medium">Gráficos de Evolução</a>
+      <a href="#diversos" class="mobile-link block px-3 py-2.5 rounded-xl text-slate-200 hover:bg-slate-800/80 font-medium">Diversos & Checklist 2027</a>
+    </div>
+  </header>
+
+  <!-- ==================== 2. HERO SECTION ==================== -->
+  <section id="topo" class="relative pt-28 pb-16 sm:pt-36 sm:pb-24 overflow-hidden">
+    <!-- Background Circuit SVG & Glows -->
+    <div class="absolute inset-0 pointer-events-none overflow-hidden">
+      <div class="absolute -top-24 -left-24 w-96 h-96 bg-cyanEnergy/15 rounded-full blur-3xl animate-pulse-slow"></div>
+      <div class="absolute top-20 -right-24 w-96 h-96 bg-amberVolt/15 rounded-full blur-3xl animate-pulse-slow"></div>
+      <svg class="absolute inset-0 w-full h-full opacity-[0.14]" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
+            <path d="M 60 0 L 0 0 0 60" fill="none" stroke="#334155" stroke-width="0.7" />
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#grid)" />
+        <!-- Animated energy paths -->
+        <path class="circuit-line" d="M 0 180 H 240 L 290 130 H 580 L 630 180 H 1200" fill="none" stroke="#06B6D4" stroke-width="1.5" />
+        <path class="circuit-line" d="M 0 420 H 320 L 370 370 H 760 L 820 430 H 1400" fill="none" stroke="#F59E0B" stroke-width="1.5" />
+        <circle cx="290" cy="130" r="4" fill="#06B6D4" />
+        <circle cx="630" cy="180" r="4" fill="#06B6D4" />
+        <circle cx="370" cy="370" r="4" fill="#F59E0B" />
+        <circle cx="820" cy="430" r="4" fill="#F59E0B" />
+      </svg>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto text-center">
+        <!-- Badge -->
+        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-slate-900/90 border border-amberVolt/30 text-amberVolt font-mono text-xs sm:text-sm font-semibold mb-6 shadow-lg shadow-amberVolt/10">
+          <span class="w-2 h-2 rounded-full bg-amberVolt animate-ping"></span>
+          <span>Turma 2027 • Projeção de 10 Anos (2027–2037)</span>
+        </div>
+
+        <!-- Headline -->
+        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.12] mb-6">
+          Você termina a escola hoje. <br class="hidden sm:block" />
+          Em 10 anos, <span class="text-transparent bg-clip-text bg-gradient-to-r from-amberVolt via-amber-300 to-cyanEnergy">projeta a energia do futuro.</span>
+        </h1>
+
+        <!-- Subtitle -->
+        <p class="text-base sm:text-lg lg:text-xl text-slate-300 max-w-2xl mx-auto leading-relaxed mb-9">
+          Um mapa realista, interativo e orientado a dados para quem conclui o Ensino Médio em 2026 e inicia <strong class="text-white">Engenharia Elétrica em 2027</strong>: acompanhe ano a ano a evolução de salários, demanda, qualidade de vida e marcos até a carreira consolidada em 2037.
+        </p>
+
+        <!-- Hero CTA Buttons -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-14">
+          <a href="#linha-do-tempo" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-gradient-to-r from-amberVolt to-amber-500 hover:from-amber-400 hover:to-amberVolt text-abyss font-extrabold text-base transition-all shadow-xl shadow-amberVolt/25">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span>Explorar Linha do Tempo 2027–2037</span>
+          </a>
+          <a href="#graficos" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl glass-card hover:border-cyanEnergy/50 text-white font-bold text-base transition-all">
+            <svg class="w-5 h-5 text-cyanEnergy" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z" />
+            </svg>
+            <span>Ver Gráficos de Evolução</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 4 Hero KPIs -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+        <div class="glass-card glass-card-hover rounded-2xl p-5">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Duração da Graduação</span>
+            <span class="p-1.5 rounded-lg bg-amberVolt/15 text-amberVolt">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path d="M12 14l9-5-9-5-9 5 9 5z" />
+                <path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+              </svg>
+            </span>
+          </div>
+          <p class="font-mono text-2xl font-bold text-white">5 Anos</p>
+          <p class="text-xs text-slate-400 mt-1">2027–2031 (Ciclo Básico ao CREA)</p>
+        </div>
+
+        <div class="glass-card glass-card-hover rounded-2xl p-5">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Salário Projetado (2037)</span>
+            <span class="p-1.5 rounded-lg bg-emeraldRise/15 text-emeraldRise">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </span>
+          </div>
+          <p id="heroSalary2037" class="font-mono text-2xl font-bold text-emeraldRise">R$ 21k – 28k+</p>
+          <p id="heroSalarySub" class="text-xs text-slate-400 mt-1">Mensal • Trilha Geral/Clássica</p>
+        </div>
+
+        <div class="glass-card glass-card-hover rounded-2xl p-5">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Demanda até 2037</span>
+            <span class="p-1.5 rounded-lg bg-cyanEnergy/15 text-cyanEnergy">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+              </svg>
+            </span>
+          </div>
+          <p class="font-mono text-2xl font-bold text-cyanEnergy">Muito Alta</p>
+          <p class="text-xs text-slate-400 mt-1">Transição Energética & Data Centers de IA</p>
+        </div>
+
+        <div class="glass-card glass-card-hover rounded-2xl p-5">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Fases da Evolução</span>
+            <span class="p-1.5 rounded-lg bg-purple-500/15 text-purple-400">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+              </svg>
+            </span>
+          </div>
+          <p class="font-mono text-2xl font-bold text-white">3 Ciclos</p>
+          <p class="text-xs text-slate-400 mt-1">Cursando → Formado → Estabilizado</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. VISÃO DAS 3 GRANDES FASES ==================== -->
+  <section id="visao-geral" class="py-16 sm:py-20 border-t border-slate-800/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="font-mono text-xs uppercase tracking-widest text-cyanEnergy font-semibold">Estrutura da Década</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-2">As 3 Grandes Fases da sua Evolução</h2>
+        <p class="text-slate-400 mt-3 text-sm sm:text-base">
+          Entenda como sua rotina, renda e responsabilidade técnica se transformam desde a primeira aula de Cálculo até a consolidação no mercado.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Fase 1 -->
+        <div class="glass-card glass-card-hover rounded-3xl p-6 sm:p-7 relative overflow-hidden border-t-4 border-t-amberVolt">
+          <div class="flex items-center justify-between mb-4">
+            <span class="px-3 py-1 rounded-full bg-amberVolt/15 text-amberVolt font-mono text-xs font-bold">FASE 1 • 2027–2031</span>
+            <span class="text-xs font-mono text-slate-400">5 anos</span>
+          </div>
+          <h3 class="text-xl font-extrabold text-white mb-2">Cursando a Graduação</h3>
+          <p class="text-slate-400 text-sm leading-relaxed mb-5">
+            Construção de base sólida em matemática, física, circuitos e eletromagnetismo. Entrada em laboratórios, Empresa Júnior, Iniciação Científica, estágios remunerados e TCC.
+          </p>
+          <ul class="space-y-2.5 text-sm text-slate-300">
+            <li class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-amberVolt mt-2 shrink-0"></span>
+              <span><strong>Renda:</strong> Bolsas de IC e estágios (R$ 0 a R$ 6,8k na efetivação)</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-amberVolt mt-2 shrink-0"></span>
+              <span><strong>Desafio:</strong> Equilibrar provas pesadas + estágio nos anos finais</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-amberVolt mt-2 shrink-0"></span>
+              <span><strong>Marco final:</strong> Diploma, TCC aprovado e registro no CREA</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Fase 2 -->
+        <div class="glass-card glass-card-hover rounded-3xl p-6 sm:p-7 relative overflow-hidden border-t-4 border-t-cyanEnergy">
+          <div class="flex items-center justify-between mb-4">
+            <span class="px-3 py-1 rounded-full bg-cyanEnergy/15 text-cyanEnergy font-mono text-xs font-bold">FASE 2 • 2032–2034</span>
+            <span class="text-xs font-mono text-slate-400">3 anos</span>
+          </div>
+          <h3 class="text-xl font-extrabold text-white mb-2">Formado & Ascensão</h3>
+          <p class="text-slate-400 text-sm leading-relaxed mb-5">
+            Atuação oficial como Engenheiro Eletricista (Júnior a Pleno), emissão de primeiras ARTs, salto expressivo de salário, pós-graduação e autonomia técnica em projetos.
+          </p>
+          <ul class="space-y-2.5 text-sm text-slate-300">
+            <li class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-cyanEnergy mt-2 shrink-0"></span>
+              <span><strong>Renda:</strong> Piso de engenharia e evolução rápida (R$ 8,5k a R$ 16,5k)</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-cyanEnergy mt-2 shrink-0"></span>
+              <span><strong>Virada de chave:</strong> Independência financeira e alívio do fim das provas</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-cyanEnergy mt-2 shrink-0"></span>
+              <span><strong>Marco final:</strong> Domínio de nicho e reconhecimento como Pleno</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Fase 3 -->
+        <div class="glass-card glass-card-hover rounded-3xl p-6 sm:p-7 relative overflow-hidden border-t-4 border-t-emeraldRise">
+          <div class="flex items-center justify-between mb-4">
+            <span class="px-3 py-1 rounded-full bg-emeraldRise/15 text-emeraldRise font-mono text-xs font-bold">FASE 3 • 2035–2037</span>
+            <span class="text-xs font-mono text-slate-400">3 anos</span>
+          </div>
+          <h3 class="text-xl font-extrabold text-white mb-2">Carreira Estabilizada</h3>
+          <p class="text-slate-400 text-sm leading-relaxed mb-5">
+            Engenheiro Sênior, Especialista ou Coordenador Técnico. Alto poder de compra, trabalho híbrido/flexível, investimentos consolidados e opções de consultoria ou atuação global.
+          </p>
+          <ul class="space-y-2.5 text-sm text-slate-300">
+            <li class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-emeraldRise mt-2 shrink-0"></span>
+              <span><strong>Renda:</strong> Alta remuneração + bônus/PLR (R$ 16k a R$ 28k+)</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-emeraldRise mt-2 shrink-0"></span>
+              <span><strong>Qualidade de vida:</strong> Equilíbrio, férias planejadas e autonomia</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-emeraldRise mt-2 shrink-0"></span>
+              <span><strong>Marco final:</strong> Referência técnica, patrimônio e liberdade de escolha</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. SELETOR DE TRILHA DE ESPECIALIZAÇÃO ==================== -->
+  <section id="trilhas" class="py-12 sm:py-16 bg-slate-900/40 border-y border-slate-800/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-amberVolt font-semibold">Simulador de Carreira Interativo</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1.5">Escolha sua Trilha de Especialização</h2>
+          <p class="text-slate-400 text-sm sm:text-base mt-2 max-w-2xl">
+            Selecione uma área de atuação abaixo para atualizar automaticamente os <strong class="text-white">salários projetados</strong>, o <strong class="text-white">nível de demanda</strong> e as <strong class="text-white">tecnologias recomendadas</strong> em toda a linha do tempo e nos gráficos.
+          </p>
+        </div>
+        <div id="trackBadgeInfo" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amberVolt/10 border border-amberVolt/30 text-amberVolt font-mono text-xs font-semibold shrink-0">
+          <span>Multiplicador Salarial: 1.00x (Base)</span>
+        </div>
+      </div>
+
+      <!-- Track Buttons Grid -->
+      <div id="trackSelector" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. LINHA DO TEMPO INTERATIVA (2027–2037) ==================== -->
+  <section id="linha-do-tempo" class="py-16 sm:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Header + Phase Filters -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-cyanEnergy font-semibold">Evolução Ano a Ano</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-1.5">Linha do Tempo 2027 – 2037</h2>
+          <p class="text-slate-400 text-sm sm:text-base mt-2">
+            Clique em qualquer ano, use o controle deslizante ou navegue pela visão completa dos 11 anos.
+          </p>
+        </div>
+
+        <!-- Phase Filter Pills -->
+        <div class="flex flex-wrap gap-2" id="phaseFilters">
+          <button data-phase="all" class="phase-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-amberVolt text-abyss">
+            Todos os Anos
+          </button>
+          <button data-phase="cursando" class="phase-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-slate-800/80 text-slate-300 hover:text-white border border-slate-700">
+            Cursando (2027–2031)
+          </button>
+          <button data-phase="formado" class="phase-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-slate-800/80 text-slate-300 hover:text-white border border-slate-700">
+            Formado (2032–2034)
+          </button>
+          <button data-phase="estabilizado" class="phase-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-slate-800/80 text-slate-300 hover:text-white border border-slate-700">
+            Estabilizado (2035–2037)
+          </button>
+        </div>
+      </div>
+
+      <!-- Interactive Horizontal Year Bar + Slider -->
+      <div class="glass-card rounded-3xl p-4 sm:p-6 mb-8">
+        <div class="flex items-center justify-between gap-3 mb-4">
+          <button id="prevYearBtn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-semibold transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+            <span class="hidden sm:inline">Ano Anterior</span>
+          </button>
+
+          <div class="text-center">
+            <span class="text-xs text-slate-400 uppercase tracking-wider font-mono">Ano Selecionado</span>
+            <div id="sliderYearLabel" class="font-mono text-xl sm:text-2xl font-extrabold text-amberVolt">2027</div>
+          </div>
+
+          <button id="nextYearBtn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-semibold transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+            <span class="hidden sm:inline">Próximo Ano</span>
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Range Slider -->
+        <div class="px-1 mb-5">
+          <input id="yearSlider" type="range" min="2027" max="2037" value="2027" step="1" class="electric-slider w-full" aria-label="Selecionar ano de 2027 a 2037" />
+        </div>
+
+        <!-- Clickable Year Pills -->
+        <div id="yearPills" class="grid grid-cols-4 sm:grid-cols-6 lg:grid-cols-11 gap-2">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- A) DETAILED SELECTED YEAR PANEL -->
+      <div id="yearDetailPanel" class="glass-card rounded-3xl p-6 sm:p-8 lg:p-10 mb-14 border border-slate-700/80 shadow-2xl shadow-cyanEnergy/5 transition-all duration-300">
+        <!-- Populated dynamically by JS -->
+      </div>
+
+      <!-- B) COMPLETE VERTICAL TIMELINE VIEW -->
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <h3 class="text-xl sm:text-2xl font-extrabold text-white">Visão Completa da Década (2027–2037)</h3>
+          <p class="text-sm text-slate-400">Clique em qualquer cartão da linha do tempo para carregá-lo no painel detalhado acima.</p>
+        </div>
+        <span id="visibleCountBadge" class="hidden sm:inline-flex font-mono text-xs px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 border border-slate-700">
+          11 anos exibidos
+        </span>
+      </div>
+
+      <div id="verticalTimeline" class="relative space-y-5 before:content-[''] before:absolute before:left-5 sm:before:left-7 before:top-4 before:bottom-4 before:w-0.5 before:bg-gradient-to-b before:from-amberVolt before:via-cyanEnergy before:to-emeraldRise">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. DASHBOARD DE GRÁFICOS INTERATIVOS ==================== -->
+  <section id="graficos" class="py-16 sm:py-24 bg-slate-900/40 border-y border-slate-800/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-emeraldRise font-semibold">Análise Visual de Dados</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-1.5">Gráficos de Evolução (2027–2037)</h2>
+          <p class="text-slate-400 text-sm sm:text-base mt-2 max-w-2xl">
+            Visualize o salto salarial após a formatura e o "vale do esforço" no 4º e 5º ano da graduação antes da forte recuperação na qualidade de vida.
+          </p>
+        </div>
+        <div id="chartsTrackLabel" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-800/90 border border-slate-700 text-xs font-mono text-cyanEnergy">
+          Trilha ativa: Geral / Clássica
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
+        <!-- Chart 1: Salary Evolution -->
+        <div class="glass-card rounded-3xl p-5 sm:p-7">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="text-lg font-bold text-white">Evolução Salarial Projetada (R$/mês)</h3>
+              <p class="text-xs text-slate-400">Faixa mínima e máxima mensal estimada</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-emeraldRise/15 text-emeraldRise font-mono text-xs font-semibold">R$ / Mês</span>
+          </div>
+          <div class="relative h-72 sm:h-80 w-full">
+            <canvas id="salaryChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Chart 2: Quality of Life vs Market Demand vs Workload -->
+        <div class="glass-card rounded-3xl p-5 sm:p-7">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="text-lg font-bold text-white">Qualidade de Vida × Demanda × Carga</h3>
+              <p class="text-xs text-slate-400">Índices de 0 a 100 ao longo dos 10 anos</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-cyanEnergy/15 text-cyanEnergy font-mono text-xs font-semibold">0 – 100</span>
+          </div>
+          <div class="relative h-72 sm:h-80 w-full">
+            <canvas id="metricsChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. DIVERSOS & CHECKLIST DO CALOURO 2027 ==================== -->
+  <section id="diversos" class="py-16 sm:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="font-mono text-xs uppercase tracking-widest text-amberVolt font-semibold">Além do Salário Fixo</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-2">Diversos: O Que Mais Muda Nesses 10 Anos</h2>
+        <p class="text-slate-400 mt-3 text-sm sm:text-base">
+          A Engenharia Elétrica oferece múltiplas rotas paralelas de renda e liberdade. Veja as possibilidades e comece a se preparar já para 2027.
+        </p>
+      </div>
+
+      <!-- Parallel Career Paths -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-14">
+        <div class="glass-card glass-card-hover rounded-2xl p-6">
+          <div class="w-11 h-11 rounded-xl bg-amberVolt/15 text-amberVolt flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">Projetos Fotovoltaicos & Armazenamento</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Como profissional autônomo ou consultor, você pode assinar projetos solares, sistemas híbridos com baterias (BESS) e recarga veicular para residências e empresas.
+          </p>
+        </div>
+
+        <div class="glass-card glass-card-hover rounded-2xl p-6">
+          <div class="w-11 h-11 rounded-xl bg-cyanEnergy/15 text-cyanEnergy flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">Laudos NR-10, SPDA & Consultoria</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Com o registro no CREA, é possível gerar renda extra expressiva emitindo laudos técnicos (aterramento, para-raios, termografia e adequação NR-10) com ART.
+          </p>
+        </div>
+
+        <div class="glass-card glass-card-hover rounded-2xl p-6">
+          <div class="w-11 h-11 rounded-xl bg-emeraldRise/15 text-emeraldRise flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">Concursos de Elite & Carreira Global</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Portas abertas para Petrobras, Eletrobras, ONS, ANEEL, Perito Criminal Federal ou atuação internacional na Europa, EUA e Canadá (onde há forte déficit de engenheiros).
+          </p>
+        </div>
+      </div>
+
+      <!-- Interactive Checklist do Calouro 2027 -->
+      <div class="glass-card rounded-3xl p-6 sm:p-8 lg:p-10 border border-amberVolt/25">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-widest text-amberVolt font-semibold">Plano de Ação Imediato</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-white mt-1">Checklist do Calouro 2027</h3>
+            <p class="text-sm text-slate-400 mt-1">O que fazer já no final de 2026 e início de 2027 para sair na frente da turma.</p>
+          </div>
+          <div class="sm:text-right">
+            <span id="checklistProgressText" class="font-mono text-sm font-bold text-emeraldRise">0 de 6 concluídos (0%)</span>
+            <div class="w-48 h-2 bg-slate-800 rounded-full overflow-hidden mt-1.5">
+              <div id="checklistProgressBar" class="h-full bg-gradient-to-r from-amberVolt to-emeraldRise transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="checklistContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 8. RODAPÉ INFORMATIVO ==================== -->
+  <footer class="border-t border-slate-800/80 bg-abyss py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+        <div>
+          <div class="flex items-center gap-2.5 mb-3">
+            <div class="w-8 h-8 rounded-lg bg-amberVolt/15 border border-amberVolt/30 flex items-center justify-center">
+              <svg class="w-4 h-4 text-amberVolt" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+              </svg>
+            </div>
+            <span class="font-extrabold text-white tracking-tight">Jornada Elétrica <span class="text-amberVolt">2027–2037</span></span>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Guia interativo de planejamento de carreira para futuros engenheiros eletricistas da Turma 2027.
+          </p>
+        </div>
+
+        <div class="lg:col-span-2 glass-card rounded-2xl p-5">
+          <h4 class="font-mono text-xs uppercase tracking-wider text-cyanEnergy font-bold mb-2">Nota Metodológica & Transparência</h4>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            As projeções salariais apresentadas utilizam como referência dados reais do mercado brasileiro (incluindo séries históricas do <strong>Novo CAGED</strong>, <strong>RAIS</strong>, pesquisas salariais de engenharia e o <strong>Piso Salarial da Engenharia — Lei nº 4.950-A</strong>), expressos em poder de compra atual (Reais constantes) para facilitar a compreensão. Os valores podem variar conforme região geográfica, porte da empresa, fluência em inglês, certificações e performance individual.
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-800/60 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+        <p>© 2026–2037 Jornada Elétrica • Projetado para inspirar a próxima geração da Engenharia Elétrica.</p>
+        <a href="#topo" class="text-slate-400 hover:text-amberVolt transition-colors font-mono">Voltar ao topo ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT INTERATIVO ==================== -->
+  <script>
+    // =========================================================================
+    // 1. DATA MODEL: TRACKS & 11-YEAR TIMELINE (2027–2037)
+    // =========================================================================
+
+    const TRACKS = {
+      geral: {
+        id: 'geral',
+        name: 'Geral / Clássica',
+        shortName: 'Geral / Clássica',
+        multiplier: 1.0,
+        demandBonus: 0,
+        badge: 'Base Sólida & Versátil',
+        description: 'Sistemas de potência, instalações prediais/industriais, projetos elétricos e manutenção.',
+        extraSkills: ['NBR 5410 / NBR 14039', 'AutoCAD Electrical', 'Subestações'],
+        demandHighlight: 'Demanda consistente em construção, indústria, concessionárias e infraestrutura nacional.'
+      },
+      renovaveis: {
+        id: 'renovaveis',
+        name: 'Energias Renováveis & Smart Grids',
+        shortName: 'Renováveis & Smart Grids',
+        multiplier: 1.08,
+        demandBonus: 4,
+        badge: '+8% Salário • Alta Demanda',
+        description: 'Solar, eólica, armazenamento em baterias (BESS), hidrogênio verde e redes inteligentes.',
+        extraSkills: ['PVsyst / Helioscope', 'Sistemas BESS', 'Redes Inteligentes (Smart Grids)'],
+        demandHighlight: 'Aceleração global da transição energética, microrredes e integração de fontes limpas.'
+      },
+      datacenters: {
+        id: 'datacenters',
+        name: 'Data Centers & Infraestrutura de IA',
+        shortName: 'Data Centers & IA',
+        multiplier: 1.18,
+        demandBonus: 6,
+        badge: '+18% Salário • Boom Global',
+        description: 'Missão crítica, energia ininterrupta (UPS), média tensão e refrigeração para clusters de IA.',
+        extraSkills: ['Normas Uptime Tier III/IV', 'UPS & Geradores Críticos', 'Eficiência Energética (PUE)'],
+        demandHighlight: 'Explosão de investimentos em Data Centers de Inteligência Artificial no Brasil e no mundo.'
+      },
+      automacao: {
+        id: 'automacao',
+        name: 'Automação & Indústria 4.0',
+        shortName: 'Automação & Indústria 4.0',
+        multiplier: 1.12,
+        demandBonus: 4,
+        badge: '+12% Salário • Alta Tecnologia',
+        description: 'CLPs, robótica industrial, SCADA, IoT industrial (IIoT) e controle de processos.',
+        extraSkills: ['CLP Siemens/Rockwell', 'Supervisório SCADA', 'Redes Industriais & IIoT'],
+        demandHighlight: 'Modernização fabril, eletrificação de frotas e digitalização de linhas de produção.'
+      }
+    };
+
+    const TIMELINE_DATA = [
+      {
+        year: 2027,
+        phase: 'cursando',
+        phaseLabel: 'Cursando',
+        title: 'Calouro & Ciclo Básico',
+        subtitle: 'A transição do Ensino Médio para a Engenharia',
+        salaryMin: 0,
+        salaryMax: 700,
+        demand: 74,
+        qol: 64,
+        workload: 76,
+        stress: 68,
+        satisfaction: 75,
+        demandText: 'Você ainda está no início da graduação, mas o setor já sinaliza forte expansão em eletrificação e energia limpa para a próxima década.',
+        qolText: 'Adaptação intensa ao ritmo universitário. Cálculo I, Física I e Álgebra Linear exigem disciplina diária, mas há tempo para amizades e vida no campus.',
+        skills: ['Cálculo I e II', 'Física Mecânica', 'Lógica de Programação (Python/C)', 'Desenho Técnico'],
+        lifestyle: 'Morando com os pais ou república; renda via apoio familiar ou pequena bolsa de monitoria/auxílio. Foco total em construir base matemática.'
+      },
+      {
+        year: 2028,
+        phase: 'cursando',
+        phaseLabel: 'Cursando',
+        title: 'Laboratórios & Iniciação Científica',
+        subtitle: 'Primeiros circuitos na bancada e projetos acadêmicos',
+        salaryMin: 800,
+        salaryMax: 1400,
+        demand: 78,
+        qol: 62,
+        workload: 80,
+        stress: 72,
+        satisfaction: 78,
+        demandText: 'Empresas de energia e tecnologia ampliam programas de bolsas, hackathons e parcerias com universidades para captar talentos cedo.',
+        qolText: 'Semestres desafiadores com Circuitos Elétricos e Eletromagnetismo. A entrada na Empresa Júnior ou Iniciação Científica traz motivação prática.',
+        skills: ['Circuitos Elétricos I/II', 'MATLAB / Simulink', 'Osciloscópio & Bancada', 'Git & Inglês Técnico'],
+        lifestyle: 'Primeira renda própria (bolsa de IC ou Empresa Júnior) para custear transporte, livros e lazer básico. Primeiros contatos de networking.'
+      },
+      {
+        year: 2029,
+        phase: 'cursando',
+        phaseLabel: 'Cursando',
+        title: '1º Estágio & Ciclo Profissionalizante',
+        subtitle: 'O primeiro contato real com o mercado de trabalho',
+        salaryMin: 1800,
+        salaryMax: 2600,
+        demand: 82,
+        qol: 58,
+        workload: 86,
+        stress: 76,
+        satisfaction: 82,
+        demandText: 'Alta procura por estagiários que dominam Excel avançado, Python e noções de projetos elétricos ou automação.',
+        qolText: 'Rotina começa a apertar: 6h de estágio + aulas à noite ou turno oposto. Menos tempo livre durante a semana, mas grande empolgação por aplicar a teoria.',
+        skills: ['Eletrônica Analógica/Digital', 'AutoCAD / Revit MEP', 'Norma NBR 5410', 'Máquinas Elétricas'],
+        lifestyle: 'Salário de estágio permite pagar próprias contas pessoais, iniciar uma pequena reserva de emergência e investir em cursos complementares.'
+      },
+      {
+        year: 2030,
+        phase: 'cursando',
+        phaseLabel: 'Cursando',
+        title: 'Estágio Sênior & Projetos Reais',
+        subtitle: 'O "vale do esforço": alta carga, mas grande aprendizado',
+        salaryMin: 2600,
+        salaryMax: 3800,
+        demand: 86,
+        qol: 54,
+        workload: 92,
+        stress: 82,
+        satisfaction: 80,
+        demandText: 'Escassez de profissionais qualificados em sistemas de potência, energia solar/eólica e infraestrutura crítica impulsiona efetivações antecipadas.',
+        qolText: 'Ponto mais exigente da jornada (o "vale do esforço"): estágio com responsabilidades reais somado às matérias mais densas do curso. Requer boa gestão do sono.',
+        skills: ['Sistemas Elétricos de Potência (SEP)', 'CLP & Automação', 'Proteção de Sistemas', 'NR-10 Básica'],
+        lifestyle: 'Boa autonomia financeira para um estudante; já consegue viajar nas férias, montar reserva sólida e se preparar para a transição de carreira.'
+      },
+      {
+        year: 2031,
+        phase: 'cursando',
+        phaseLabel: 'Cursando',
+        title: 'TCC, Formatura & Registro CREA',
+        subtitle: 'A linha de chegada da graduação e a efetivação',
+        salaryMin: 4500,
+        salaryMax: 6800,
+        demand: 89,
+        qol: 60,
+        workload: 88,
+        stress: 78,
+        satisfaction: 90,
+        demandText: 'Recém-formados com estágio consolidado e inglês técnico disputam vagas de Analista de Engenharia e programas de Trainee com alta taxa de absorção.',
+        qolText: 'Reta final intensa com a defesa do TCC, mas seguida de um alívio imenso na colação de grau. O tempo livre começa a retornar no fim do ano.',
+        skills: ['Defesa de TCC', 'Gestão de Projetos', 'Comissionamento', 'Registro CREA & Ética'],
+        lifestyle: 'Efetivação como Analista/Engenheiro Trainee. Celebração da formatura, fim das provas semanais e planejamento para morar sozinho ou financiar metas.'
+      },
+      {
+        year: 2032,
+        phase: 'formado',
+        phaseLabel: 'Formado',
+        title: 'Engenheiro Júnior / Trainee',
+        subtitle: 'O grande salto salarial e as primeiras ARTs',
+        salaryMin: 8500,
+        salaryMax: 11500,
+        demand: 91,
+        qol: 74,
+        workload: 74,
+        stress: 60,
+        satisfaction: 88,
+        demandText: 'Piso da engenharia e forte expansão de redes elétricas, veículos elétricos e Data Centers garantem excelente empregabilidade.',
+        qolText: 'Grande salto na qualidade de vida! Sem aulas ou provas à noite, você recupera noites e fins de semana para esportes, lazer e descanso real.',
+        skills: ['Emissão de ART', 'Projetos de Média Tensão', 'Análise de Curto-Circuito', 'Comunicação com Clientes'],
+        lifestyle: 'Independência financeira completa, primeiro carro ou apartamento alugado bem localizado, reserva de emergência robusta e primeiros investimentos mensais.'
+      },
+      {
+        year: 2033,
+        phase: 'formado',
+        phaseLabel: 'Formado',
+        title: 'Especialização & Engenheiro Jr II',
+        subtitle: 'Aprofundamento técnico e diferenciação no mercado',
+        salaryMin: 10500,
+        salaryMax: 13500,
+        demand: 92,
+        qol: 78,
+        workload: 72,
+        stress: 56,
+        satisfaction: 89,
+        demandText: 'Empresas valorizam cada vez mais engenheiros que combinam elétrica tradicional com dados, software e eficiência energética.',
+        qolText: 'Rotina bem equilibrada, frequentemente em modelo híbrido. Pós-graduação ou MBA focado no seu nicho ocorre em ritmo confortável.',
+        skills: ['Pós-Graduação / Especialização', 'Normas Internacionais (IEC/IEEE)', 'Orçamentação Técnica', 'Liderança de Equipes de Campo'],
+        lifestyle: 'Padrão de vida confortável, viagens internacionais planejadas, carteira de investimentos crescendo e possibilidade de primeiros freelas/laudos.'
+      },
+      {
+        year: 2034,
+        phase: 'formado',
+        phaseLabel: 'Formado',
+        title: 'Engenheiro Pleno & Autonomia',
+        subtitle: 'Responsável técnico por projetos de médio e grande porte',
+        salaryMin: 13000,
+        salaryMax: 16500,
+        demand: 94,
+        qol: 82,
+        workload: 70,
+        stress: 52,
+        satisfaction: 91,
+        demandText: 'Nível Pleno é o mais disputado pelas recrutadoras; propostas com PLR robusta e benefícios premium tornam-se frequentes.',
+        qolText: 'Alta previsibilidade e respeito profissional. Você tem autonomia para organizar entregas, negociar prazos e manter hábitos saudáveis.',
+        skills: ['Gestão de Contratos & Capex', 'Confiabilidade & Manutenção Preditiva', 'Arquitetura de Sistemas Críticos', 'Mentoria de Juniores'],
+        lifestyle: 'Forte capacidade de poupança, aquisição de patrimônio (imóvel ou carteira sólida), saúde e lazer em dia.'
+      },
+      {
+        year: 2035,
+        phase: 'estabilizado',
+        phaseLabel: 'Carreira Estabilizada',
+        title: 'Engenheiro Sênior / Especialista',
+        subtitle: 'Referência técnica e tomada de decisões estratégicas',
+        salaryMin: 16000,
+        salaryMax: 20000,
+        demand: 95,
+        qol: 86,
+        workload: 68,
+        stress: 48,
+        satisfaction: 93,
+        demandText: 'Profissionais sêniores em transição energética, automação e infraestrutura de IA são ativos estratégicos raros no Brasil e no exterior.',
+        qolText: 'Excelente qualidade de vida: trabalho inteligente (menos operacional, mais estratégico), flexibilidade de horários e férias tranquilas.',
+        skills: ['Engenharia de Sistemas Complexos', 'Viabilidade Econômica', 'Negociação Executiva', 'Inovação & P&D'],
+        lifestyle: 'Alta estabilidade financeira, renda passiva começando a fazer diferença, liberdade para escolher projetos alinhados aos seus valores.'
+      },
+      {
+        year: 2036,
+        phase: 'estabilizado',
+        phaseLabel: 'Carreira Estabilizada',
+        title: 'Liderança Técnica / Coordenação',
+        subtitle: 'Gestão de times, grandes obras ou consultoria própria',
+        salaryMin: 18500,
+        salaryMax: 24000,
+        demand: 96,
+        qol: 89,
+        workload: 66,
+        stress: 45,
+        satisfaction: 94,
+        demandText: 'Demanda máxima por líderes que conectam engenharia de ponta a resultados de negócio, ESG e descarbonização.',
+        qolText: 'Equilíbrio maduro entre carreira de alto impacto e vida pessoal/familiar. Reconhecimento consolidado no setor.',
+        skills: ['Liderança de Engenharia', 'Governança & ESG', 'Gestão de Portfólio', 'Consultoria Especializada'],
+        lifestyle: 'Poder de compra elevado, viagens anuais sem aperto, investimentos diversificados e opção real de empreender ou atuar remotamente para o exterior.'
+      },
+      {
+        year: 2037,
+        phase: 'estabilizado',
+        phaseLabel: 'Carreira Estabilizada',
+        title: 'Carreira Estabilizada & Independência',
+        subtitle: '10 anos depois: você projeta a energia do futuro',
+        salaryMin: 21000,
+        salaryMax: 28000,
+        demand: 97,
+        qol: 92,
+        workload: 64,
+        stress: 42,
+        satisfaction: 96,
+        demandText: 'A eletrificação total da economia (IA, mobilidade elétrica, hidrogênio verde e smart grids) mantém o engenheiro eletricista no centro das decisões globais.',
+        qolText: 'Ápice de bem-estar e autonomia: segurança financeira, tempo de qualidade para família e hobbies, e orgulho da trajetória construída desde 2027.',
+        skills: ['Direção Técnica / Principal Engineer', 'Estratégia Energética', 'Mentoria & Palestras', 'Visão Global de Mercado'],
+        lifestyle: 'Patrimônio consolidado, múltiplas fontes de renda (salário + bônus/consultoria + investimentos) e total liberdade para definir o próximo capítulo.'
+      }
+    ];
+
+    const CHECKLIST_ITEMS = [
+      { id: 'c1', title: 'Revisar Matemática Base', desc: 'Funções, trigonometria, logaritmos e vetores antes de Cálculo I.' },
+      { id: 'c2', title: 'Iniciar Inglês Técnico', desc: 'Leitura de datasheets, manuais e artigos internacionais de engenharia.' },
+      { id: 'c3', title: 'Aprender Lógica com Python', desc: 'Automação de cálculos e análise de dados desde o 1º semestre.' },
+      { id: 'c4', title: 'Explorar Projetos Práticos', desc: 'Brincar com Arduino/ESP32 ou simuladores online (Tinkercad/Falstad).' },
+      { id: 'c5', title: 'Mapear Ligas & Empresa Júnior', desc: 'Identificar laboratórios e grupos de extensão da sua faculdade.' },
+      { id: 'c6', title: 'Criar LinkedIn de Estudante', desc: 'Seguir engenheiros, empresas de energia e acompanhar tendências.' }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE
+    // =========================================================================
+    let state = {
+      selectedTrack: 'geral',
+      selectedPhase: 'all',
+      selectedYear: 2027,
+      checkedItems: new Set()
+    };
+
+    // Load checklist from localStorage safely
+    try {
+      const saved = JSON.parse(localStorage.getItem('jornadaEletricaChecklist') || '[]');
+      if (Array.isArray(saved)) state.checkedItems = new Set(saved);
+    } catch (e) {
+      // Ignore storage errors
+    }
+
+    let salaryChartInstance = null;
+    let metricsChartInstance = null;
+
+    // =========================================================================
+    // 3. HELPER FUNCTIONS
+    // =========================================================================
+    function formatBRL(value) {
+      if (value === 0) return 'R$ 0';
+      return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+    }
+
+    function formatShortK(value) {
+      if (value === 0) return 'R$ 0';
+      if (value < 1000) return `R$ ${value}`;
+      const k = (value / 1000).toFixed(1).replace('.0', '');
+      return `R$ ${k}k`;
+    }
+
+    function getAdjustedItem(item) {
+      const track = TRACKS[state.selectedTrack];
+      // Apply multiplier strongly after 2029 (stages & career)
+      const mult = item.year <= 2028 ? 1 : (item.year <= 2031 ? 1 + (track.multiplier - 1) * 0.6 : track.multiplier);
+      const minSal = Math.round((item.salaryMin * mult) / 100) * 100;
+      const maxSal = Math.round((item.salaryMax * mult) / 100) * 100;
+      const demand = Math.min(99, item.demand + (item.year >= 2029 ? track.demandBonus : 0));
+
+      return {
+        ...item,
+        adjMin: minSal,
+        adjMax: maxSal,
+        adjDemand: demand,
+        combinedSkills: [...item.skills, ...(item.year >= 2029 ? [track.extraSkills[Math.min(2, item.year - 2029) % track.extraSkills.length]] : [])]
+      };
+    }
+
+    function getPhaseColors(phase) {
+      if (phase === 'cursando') {
+        return {
+          badgeBg: 'bg-amberVolt/15',
+          badgeText: 'text-amberVolt',
+          border: 'border-amberVolt/40',
+          dot: 'bg-amberVolt',
+          bar: 'bg-amberVolt'
+        };
+      }
+      if (phase === 'formado') {
+        return {
+          badgeBg: 'bg-cyanEnergy/15',
+          badgeText: 'text-cyanEnergy',
+          border: 'border-cyanEnergy/40',
+          dot: 'bg-cyanEnergy',
+          bar: 'bg-cyanEnergy'
+        };
+      }
+      return {
+        badgeBg: 'bg-emeraldRise/15',
+        badgeText: 'text-emeraldRise',
+        border: 'border-emeraldRise/40',
+        dot: 'bg-emeraldRise',
+        bar: 'bg-emeraldRise'
+      };
+    }
+
+    // =========================================================================
+    // 4. RENDER FUNCTIONS
+    // =========================================================================
+
+    function renderTrackSelector() {
+      const container = document.getElementById('trackSelector');
+      const track = TRACKS[state.selectedTrack];
+
+      document.getElementById('trackBadgeInfo').innerHTML = `
+        <span class="w-2 h-2 rounded-full bg-amberVolt"></span>
+        <span>Multiplicador Salarial: ${track.multiplier.toFixed(2)}x (${track.shortName})</span>
+      `;
+
+      // Update Hero 2037 Salary KPI
+      const item2037 = getAdjustedItem(TIMELINE_DATA[TIMELINE_DATA.length - 1]);
+      document.getElementById('heroSalary2037').textContent = `${formatShortK(item2037.adjMin)} – ${formatShortK(item2037.adjMax)}+`;
+      document.getElementById('heroSalarySub').textContent = `Mensal • Trilha ${track.shortName}`;
+
+      // Update Charts Track Label
+      document.getElementById('chartsTrackLabel').textContent = `Trilha ativa: ${track.name}`;
+
+      container.innerHTML = Object.values(TRACKS).map(t => {
+        const isActive = t.id === state.selectedTrack;
+        return `
+          <button
+            type="button"
+            onclick="selectTrack('${t.id}')"
+            class="text-left p-5 rounded-2xl transition-all border ${
+              isActive
+                ? 'bg-slate-800/95 border-amberVolt shadow-lg shadow-amberVolt/15 ring-1 ring-amberVolt/40'
+                : 'glass-card hover:border-slate-600'
+            }"
+          >
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="font-mono text-[11px] font-bold px-2.5 py-0.5 rounded-full ${
+                isActive ? 'bg-amberVolt text-abyss' : 'bg-slate-800 text-cyanEnergy'
+              }">
+                ${t.badge}
+              </span>
+              ${isActive ? '<span class="text-amberVolt text-xs font-bold">● Ativa</span>' : ''}
+            </div>
+            <h3 class="font-bold text-white text-base mb-1.5">${t.name}</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">${t.description}</p>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderYearPills() {
+      const container = document.getElementById('yearPills');
+      const slider = document.getElementById('yearSlider');
+      const label = document.getElementById('sliderYearLabel');
+      const prevBtn = document.getElementById('prevYearBtn');
+      const nextBtn = document.getElementById('nextYearBtn');
+
+      slider.value = state.selectedYear;
+      label.textContent = state.selectedYear;
+      prevBtn.disabled = state.selectedYear <= 2027;
+      nextBtn.disabled = state.selectedYear >= 2037;
+
+      container.innerHTML = TIMELINE_DATA.map(item => {
+        const isSelected = item.year === state.selectedYear;
+        const colors = getPhaseColors(item.phase);
+        const dimmed = state.selectedPhase !== 'all' && item.phase !== state.selectedPhase;
+
+        return `
+          <button
+            type="button"
+            onclick="selectYear(${item.year})"
+            class="py-2 px-1 rounded-xl font-mono text-xs sm:text-sm font-bold transition-all border flex flex-col items-center justify-center gap-1 ${
+              isSelected
+                ? 'bg-amberVolt text-abyss border-amberVolt shadow-lg shadow-amberVolt/30 scale-[1.03]'
+                : dimmed
+                  ? 'bg-slate-900/40 text-slate-600 border-slate-800/50 hover:text-slate-300'
+                  : 'bg-slate-800/70 text-slate-200 border-slate-700/80 hover:border-cyanEnergy/60 hover:text-white'
+            }"
+          >
+            <span>${item.year}</span>
+            <span class="w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-abyss' : colors.dot}"></span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderYearDetailPanel() {
+      const panel = document.getElementById('yearDetailPanel');
+      const rawItem = TIMELINE_DATA.find(d => d.year === state.selectedYear) || TIMELINE_DATA[0];
+      const item = getAdjustedItem(rawItem);
+      const colors = getPhaseColors(item.phase);
+      const track = TRACKS[state.selectedTrack];
+
+      panel.innerHTML = `
+        <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6 pb-6 border-b border-slate-800">
+          <div>
+            <div class="flex flex-wrap items-center gap-2.5 mb-3">
+              <span class="font-mono text-2xl sm:text-3xl font-extrabold text-white">${item.year}</span>
+              <span class="px-3 py-1 rounded-full ${colors.badgeBg} ${colors.badgeText} font-mono text-xs font-bold uppercase tracking-wider">
+                ${item.phaseLabel}
+              </span>
+              <span class="px-3 py-1 rounded-full bg-slate-800 text-slate-300 font-mono text-xs">
+                Ano ${item.year - 2026} de 11
+              </span>
+            </div>
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">${item.title}</h3>
+            <p class="text-slate-400 text-sm sm:text-base mt-1">${item.subtitle}</p>
+          </div>
+
+          <!-- Salary Highlight Box -->
+          <div class="bg-slate-900/90 border border-emeraldRise/30 rounded-2xl p-4 sm:p-5 lg:min-w-[270px] shrink-0">
+            <span class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Projeção Salarial Mensal</span>
+            <div class="font-mono text-2xl sm:text-3xl font-extrabold text-emeraldRise">
+              ${formatBRL(item.adjMin)} <span class="text-slate-500 text-lg">–</span> ${formatBRL(item.adjMax)}${item.year === 2037 ? '+' : ''}
+            </div>
+            <span class="block text-[11px] font-mono text-slate-400 mt-1">Trilha: ${track.shortName}</span>
+          </div>
+        </div>
+
+        <!-- Core Metrics Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 py-6 border-b border-slate-800">
+          <!-- Demanda de Mercado -->
+          <div class="bg-slate-900/60 rounded-2xl p-5 border border-slate-800">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-sm font-bold text-white flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-cyanEnergy"></span>
+                Demanda de Mercado
+              </span>
+              <span class="font-mono text-lg font-extrabold text-cyanEnergy">${item.adjDemand}%</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden mb-3">
+              <div class="h-full bg-gradient-to-r from-cyan-500 to-cyanEnergy rounded-full transition-all duration-500" style="width: ${item.adjDemand}%"></div>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${item.demandText}</p>
+            ${item.year >= 2029 ? `<p class="text-xs text-cyanEnergy/90 mt-2 font-medium">★ ${track.demandHighlight}</p>` : ''}
+          </div>
+
+          <!-- Qualidade de Vida -->
+          <div class="bg-slate-900/60 rounded-2xl p-5 border border-slate-800">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-sm font-bold text-white flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-emeraldRise"></span>
+                Qualidade de Vida
+              </span>
+              <span class="font-mono text-lg font-extrabold text-emeraldRise">${item.qol}/100</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden mb-3">
+              <div class="h-full bg-gradient-to-r from-amberVolt via-cyanEnergy to-emeraldRise rounded-full transition-all duration-500" style="width: ${item.qol}%"></div>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${item.qolText}</p>
+          </div>
+        </div>
+
+        <!-- Diversos: Skills, Lifestyle & Stress vs Satisfaction -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 pt-6">
+          <!-- Competências Técnicas -->
+          <div class="bg-slate-900/50 rounded-2xl p-5 border border-slate-800/90">
+            <h4 class="font-mono text-xs uppercase tracking-wider text-amberVolt font-bold mb-3">Competências & Ferramentas</h4>
+            <div class="flex flex-wrap gap-2">
+              ${item.combinedSkills.map(skill => `
+                <span class="px-3 py-1.5 rounded-lg bg-slate-800/90 border border-slate-700 text-xs font-medium text-slate-200">
+                  ${skill}
+                </span>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Vida Financeira & Estilo de Vida -->
+          <div class="bg-slate-900/50 rounded-2xl p-5 border border-slate-800/90">
+            <h4 class="font-mono text-xs uppercase tracking-wider text-cyanEnergy font-bold mb-2">Patrimônio & Estilo de Vida</h4>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${item.lifestyle}</p>
+          </div>
+
+          <!-- Estresse vs Satisfação -->
+          <div class="bg-slate-900/50 rounded-2xl p-5 border border-slate-800/90 flex flex-col justify-center space-y-4">
+            <h4 class="font-mono text-xs uppercase tracking-wider text-emeraldRise font-bold">Equilíbrio Emocional</h4>
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="text-slate-400">Nível de Estresse / Pressão</span>
+                <span class="font-mono font-bold text-amberVolt">${item.stress}%</span>
+              </div>
+              <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                <div class="h-full bg-amberVolt rounded-full" style="width: ${item.stress}%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="text-slate-400">Satisfação Profissional</span>
+                <span class="font-mono font-bold text-emeraldRise">${item.satisfaction}%</span>
+              </div>
+              <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                <div class="h-full bg-emeraldRise rounded-full" style="width: ${item.satisfaction}%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderVerticalTimeline() {
+      const container = document.getElementById('verticalTimeline');
+      const filtered = TIMELINE_DATA.filter(d => state.selectedPhase === 'all' || d.phase === state.selectedPhase);
+
+      document.getElementById('visibleCountBadge').textContent = `${filtered.length} ${filtered.length === 1 ? 'ano exibido' : 'anos exibidos'}`;
+
+      container.innerHTML = filtered.map(raw => {
+        const item = getAdjustedItem(raw);
+        const colors = getPhaseColors(item.phase);
+        const isSelected = item.year === state.selectedYear;
+
+        return `
+          <div
+            onclick="selectYear(${item.year}, true)"
+            class="relative pl-14 sm:pl-16 cursor-pointer group"
+          >
+            <!-- Timeline Node Dot -->
+            <div class="absolute left-3 sm:left-5 top-6 w-4 h-4 rounded-full ${colors.dot} ring-4 ring-abyss transition-transform group-hover:scale-125 ${isSelected ? 'scale-125 shadow-lg shadow-amberVolt/60' : ''}"></div>
+
+            <!-- Card -->
+            <div class="glass-card rounded-2xl p-5 transition-all border ${
+              isSelected ? 'border-amberVolt bg-slate-800/80 shadow-lg shadow-amberVolt/10' : 'border-slate-800 hover:border-slate-600'
+            }">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-2">
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <span class="font-mono text-lg font-extrabold text-white">${item.year}</span>
+                  <span class="px-2.5 py-0.5 rounded-full ${colors.badgeBg} ${colors.badgeText} font-mono text-[11px] font-bold uppercase">
+                    ${item.phaseLabel}
+                  </span>
+                  <h4 class="font-bold text-white text-base">${item.title}</h4>
+                </div>
+                <div class="font-mono text-sm sm:text-base font-bold text-emeraldRise shrink-0">
+                  ${formatShortK(item.adjMin)} – ${formatShortK(item.adjMax)}${item.year === 2037 ? '+' : ''}/mês
+                </div>
+              </div>
+
+              <p class="text-xs sm:text-sm text-slate-400 mb-3">${item.lifestyle}</p>
+
+              <div class="flex flex-wrap items-center gap-4 text-xs font-mono">
+                <span class="text-cyanEnergy">Demanda: <strong>${item.adjDemand}%</strong></span>
+                <span class="text-emeraldRise">Qualidade de Vida: <strong>${item.qol}/100</strong></span>
+                <span class="text-amberVolt">Carga: <strong>${item.workload}%</strong></span>
+                <span class="ml-auto text-slate-400 group-hover:text-amberVolt transition-colors">Ver detalhes →</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderCharts() {
+      if (typeof Chart === 'undefined') return;
+
+      const adjustedData = TIMELINE_DATA.map(getAdjustedItem);
+      const labels = adjustedData.map(d => String(d.year));
+      const minSalaries = adjustedData.map(d => d.adjMin);
+      const maxSalaries = adjustedData.map(d => d.adjMax);
+
+      const qolData = adjustedData.map(d => d.qol);
+      const demandData = adjustedData.map(d => d.adjDemand);
+      const workloadData = adjustedData.map(d => d.workload);
+
+      // Common Chart Options
+      const commonGridColor = 'rgba(148, 163, 184, 0.1)';
+      const commonTickColor = '#94A3B8';
+
+      // Chart 1: Salary Evolution
+      const ctx1 = document.getElementById('salaryChart').getContext('2d');
+      if (salaryChartInstance) salaryChartInstance.destroy();
+
+      salaryChartInstance = new Chart(ctx1, {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [
+            {
+              label: 'Teto Projetado (R$)',
+              data: maxSalaries,
+              borderColor: '#10B981',
+              backgroundColor: 'rgba(16, 185, 129, 0.16)',
+              borderWidth: 3,
+              fill: '+1',
+              tension: 0.35,
+              pointBackgroundColor: '#10B981',
+              pointRadius: 4,
+              pointHoverRadius: 6
+            },
+            {
+              label: 'Piso Projetado (R$)',
+              data: minSalaries,
+              borderColor: '#06B6D4',
+              backgroundColor: 'rgba(6, 182, 212, 0.08)',
+              borderWidth: 2.5,
+              borderDash: [5, 5],
+              fill: 'origin',
+              tension: 0.35,
+              pointBackgroundColor: '#06B6D4',
+              pointRadius: 3.5,
+              pointHoverRadius: 6
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: {
+              labels: { color: '#CBD5E1', font: { family: 'Plus Jakarta Sans', size: 12 } }
+            },
+            tooltip: {
+              backgroundColor: '#0F172A',
+              borderColor: '#334155',
+              borderWidth: 1,
+              titleColor: '#F8FAFC',
+              bodyColor: '#CBD5E1',
+              callbacks: {
+                label: (ctx) => `${ctx.dataset.label}: ${formatBRL(ctx.parsed.y)}`
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { color: commonGridColor },
+              ticks: { color: commonTickColor, font: { family: 'JetBrains Mono', size: 11 } }
+            },
+            y: {
+              grid: { color: commonGridColor },
+              ticks: {
+                color: commonTickColor,
+                font: { family: 'JetBrains Mono', size: 11 },
+                callback: (val) => formatShortK(val)
+              }
+            }
+          }
+        }
+      });
+
+      // Chart 2: Quality of Life vs Demand vs Workload
+      const ctx2 = document.getElementById('metricsChart').getContext('2d');
+      if (metricsChartInstance) metricsChartInstance.destroy();
+
+      metricsChartInstance = new Chart(ctx2, {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [
+            {
+              label: 'Qualidade de Vida',
+              data: qolData,
+              borderColor: '#10B981',
+              backgroundColor: 'rgba(16, 185, 129, 0.12)',
+              borderWidth: 3,
+              fill: true,
+              tension: 0.35,
+              pointRadius: 4
+            },
+            {
+              label: 'Demanda de Mercado',
+              data: demandData,
+              borderColor: '#06B6D4',
+              borderWidth: 2.5,
+              fill: false,
+              tension: 0.35,
+              pointRadius: 3.5
+            },
+            {
+              label: 'Carga Estudo/Trabalho',
+              data: workloadData,
+              borderColor: '#F59E0B',
+              borderWidth: 2.5,
+              borderDash: [6, 4],
+              fill: false,
+              tension: 0.35,
+              pointRadius: 3.5
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: {
+              labels: { color: '#CBD5E1', font: { family: 'Plus Jakarta Sans', size: 12 } }
+            },
+            tooltip: {
+              backgroundColor: '#0F172A',
+              borderColor: '#334155',
+              borderWidth: 1,
+              titleColor: '#F8FAFC',
+              bodyColor: '#CBD5E1',
+              callbacks: {
+                label: (ctx) => `${ctx.dataset.label}: ${ctx.parsed.y}/100`
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { color: commonGridColor },
+              ticks: { color: commonTickColor, font: { family: 'JetBrains Mono', size: 11 } }
+            },
+            y: {
+              min: 30,
+              max: 100,
+              grid: { color: commonGridColor },
+              ticks: { color: commonTickColor, font: { family: 'JetBrains Mono', size: 11 } }
+            }
+          }
+        }
+      });
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById('checklistContainer');
+      const total = CHECKLIST_ITEMS.length;
+      const done = state.checkedItems.size;
+      const pct = Math.round((done / total) * 100);
+
+      document.getElementById('checklistProgressText').textContent = `${done} de ${total} concluídos (${pct}%)`;
+      document.getElementById('checklistProgressBar').style.width = `${pct}%`;
+
+      container.innerHTML = CHECKLIST_ITEMS.map(item => {
+        const checked = state.checkedItems.has(item.id);
+        return `
+          <label
+            class="flex items-start gap-3.5 p-4 rounded-2xl border cursor-pointer transition-all ${
+              checked
+                ? 'bg-emeraldRise/10 border-emeraldRise/40'
+                : 'bg-slate-900/60 border-slate-800 hover:border-slate-600'
+            }"
+          >
+            <input
+              type="checkbox"
+              ${checked ? 'checked' : ''}
+              onchange="toggleChecklist('${item.id}')"
+              class="mt-1 w-5 h-5 rounded accent-emeraldRise cursor-pointer shrink-0"
+            />
+            <div>
+              <span class="block font-bold text-sm ${checked ? 'text-emeraldRise line-through' : 'text-white'}">
+                ${item.title}
+              </span>
+              <span class="block text-xs text-slate-400 mt-0.5">${item.desc}</span>
+            </div>
+          </label>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 5. EVENT HANDLERS
+    // =========================================================================
+    function selectTrack(trackId) {
+      state.selectedTrack = trackId;
+      renderTrackSelector();
+      renderYearDetailPanel();
+      renderVerticalTimeline();
+      renderCharts();
+    }
+
+    function selectYear(year, scrollToDetail = false) {
+      state.selectedYear = Math.max(2027, Math.min(2037, Number(year)));
+      renderYearPills();
+      renderYearDetailPanel();
+      renderVerticalTimeline();
+
+      if (scrollToDetail) {
+        const panel = document.getElementById('yearDetailPanel');
+        const yOffset = -100;
+        const y = panel.getBoundingClientRect().top + window.pageYOffset + yOffset;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      }
+    }
+
+    function selectPhase(phase) {
+      state.selectedPhase = phase;
+
+      // Update filter buttons UI
+      document.querySelectorAll('.phase-btn').forEach(btn => {
+        const isTarget = btn.dataset.phase === phase;
+        if (isTarget) {
+          btn.className = 'phase-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-amberVolt text-abyss';
+        } else {
+          btn.className = 'phase-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-slate-800/80 text-slate-300 hover:text-white border border-slate-700';
+        }
+      });
+
+      // Auto-select first year of that phase if current year is not in it
+      if (phase !== 'all') {
+        const firstMatch = TIMELINE_DATA.find(d => d.phase === phase);
+        if (firstMatch) state.selectedYear = firstMatch.year;
+      }
+
+      renderYearPills();
+      renderYearDetailPanel();
+      renderVerticalTimeline();
+    }
+
+    function toggleChecklist(id) {
+      if (state.checkedItems.has(id)) {
+        state.checkedItems.delete(id);
+      } else {
+        state.checkedItems.add(id);
+      }
+      try {
+        localStorage.setItem('jornadaEletricaChecklist', JSON.stringify([...state.checkedItems]));
+      } catch (e) {
+        // Ignore storage errors
+      }
+      renderChecklist();
+    }
+
+    // =========================================================================
+    // 6. INITIALIZATION
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      // Mobile menu toggle
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+      document.querySelectorAll('.mobile-link').forEach(link => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+
+      // Phase filter listeners
+      document.querySelectorAll('.phase-btn').forEach(btn => {
+        btn.addEventListener('click', () => selectPhase(btn.dataset.phase));
+      });
+
+      // Slider & Prev/Next listeners
+      document.getElementById('yearSlider').addEventListener('input', (e) => {
+        selectYear(e.target.value);
+      });
+      document.getElementById('prevYearBtn').addEventListener('click', () => {
+        selectYear(state.selectedYear - 1);
+      });
+      document.getElementById('nextYearBtn').addEventListener('click', () => {
+        selectYear(state.selectedYear + 1);
+      });
+
+      // Initial render
+      renderTrackSelector();
+      renderYearPills();
+      renderYearDetailPanel();
+      renderVerticalTimeline();
+      renderChecklist();
+      renderCharts();
+    });
+  </script>
+</body>
+</html>
